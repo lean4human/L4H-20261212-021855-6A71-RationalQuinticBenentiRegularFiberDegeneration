@@ -24,6 +24,30 @@
           "value": "确定有理五次系统中邻近正则纤维的整体拓扑，并描述纤维上的圆周如何在奇异纤维处收缩。"
         }
       },
+      "review": {
+        "boundary_cases": "The complex chart excludes the discriminant boundary and the pole. The marked value is sent to the disk center, where the model has two complex coordinate axes. Regularity is tested at all points over the other values.",
+        "correspondence": {
+          "conclusion": "There is an open neighborhood of each marked critical value whose complete inverse image is homeomorphic over the base to complex multiplication over a centered disk. The marked phase point maps to the origin and the other base values are regular.",
+          "correspondence": "The two homeomorphisms and the compatibility equation identify every fiber simultaneously. For nonzero parameters the model is a cylinder whose equal-modulus circle shrinks to the node in the zero fiber.",
+          "definitions": "Use the companion matrix and the signed kinetic and potential integrals from pages twenty-seven to thirty-one. The upper separation eigenvalue and its cotangent momentum express the real momentum map by the imaginary and real parts of the separated relation.",
+          "hypotheses": "The system has two degrees of freedom, a linear denominator equal to its argument, and a monic quintic numerator with five distinct real roots and positive value at zero. The marked critical point lies in the strict nonreal region.",
+          "reviewer": "site-review-k5MVaAm8nDVWrDtwvhADOYsTrZ5Gtdh4SKJClAU-l9k",
+          "scope": "The second sentence concerns the nearby family in the complex eigenvalue region of the rational system. The first sentence gives the independently posed topology of one singular fiber, and Problem Seventeen gives the independently posed critical locus and values.",
+          "source_statement": "The second sentence of Problem Eighteen, on page thirty-two of Section Four, subsection Three, asks how nearby regular fibers degenerate as their momentum values tend to the critical value of a point from Problem Seventeen."
+        },
+        "dependencies": "The continuous family uses the companion formulas, the rational potential, the real cotangent separation chart, and the critical point test. Sections Three and Four of the preprint supply these definitions and identify the independently asked questions.",
+        "domains": "The base is the real plane of momentum values. The phase domain is the real cotangent space over the strict nonreal region, smoothly expressed by the upper half plane times the complex plane. All inverse images use the induced topologies.",
+        "evidence": {
+          "audit_sha256": "65270c8596261cb7c2d79928b5b79166612c019b6cfd4f9330d47081aa3696a0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88d861deece28f143a6945cf41bb1e0fd2953a396bd7be01baba570e262d5621"
+        },
+        "nonvacuity": "For the polynomial formed from the square of one plus the variable squared, times the variable plus five, subtract twenty-two times the variable squared and three times the variable. Its five sign changes occur on disjoint intervals and its constant term is five. At the upper eigenvalue equal to the imaginary unit and zero separated momentum, its critical value has first component negative twenty-two and second component three.",
+        "preparer": "site-publication-d045b53d8283d8e327691d4c94653abad6c246e6",
+        "reviewer": "site-review-k5MVaAm8nDVWrDtwvhADOYsTrZ5Gtdh4SKJClAU-l9k",
+        "source_sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd",
+        "target_digest": "c46a56dc5f0a28d2fc2801f97a5795608b6445a88eecdbbc83669bcd58b3a539"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "d045b53d8283d8e327691d4c94653abad6c246e6",
         "sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c46a56dc5f0a28d2fc2801f97a5795608b6445a88eecdbbc83669bcd58b3a539"
     }
   }
