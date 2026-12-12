@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-021855-6A71-RationalQuinticBenentiRegularFiberDegeneration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "How do nearby regular fibers of the momentum map degenerate as their values approach the critical value of a point from Problem Seventeen?\n\nShow that for every admissible $c$ and every critical point $x_*$ of $\\Phi$ in $T^*U$, there are an open neighborhood $B$ of $\\Phi(x_*)$, a radius $\\varepsilon>0$, and homeomorphisms\n$$\n\\beta:B\\longrightarrow D_\\varepsilon,\\qquad\n\\Psi:\\Phi^{-1}(B)\\longrightarrow \\{(u,v)\\in\\mathbb C^2:uv\\in D_\\varepsilon\\},\n\\qquad D_\\varepsilon=\\{t\\in\\mathbb C:|t|<\\varepsilon\\}.\n$$\nThey must satisfy $\\beta(\\Phi(x_*))=0$ and $\\Psi(x_*)=(0,0)$. For every $x\\in\\Phi^{-1}(B)$ with $\\Psi(x)=(u,v)$, require $uv=\\beta(\\Phi(x))$. Use the whole preimage in $T^*U$, with its subspace topology. Every value in $B$ other than $\\Phi(x_*)$ is a regular value of the momentum map on $T^*U$.\n\nThis model describes all nearby fibers in the complex-eigenvalue region. For $t\\ne0$, the fiber $uv=t$ is a cylinder parametrized by $u\\in\\mathbb C\\setminus\\{0\\}$. The circle $|u|=|v|=\\sqrt{|t|}$ collapses to the intersection of the two coordinate planes in the fiber at $t=0$.",
+          "title": "Degeneration of nearby regular fibers in the rational quintic Benenti system",
+          "value": "Identifies the topology of entire nearby regular fibers and describes how their circles collapse at the singular fiber in the rational quintic system."
+        },
+        "zh": {
+          "statement": "当动量映射的取值趋近第十七题中某个临界点的临界值时，邻近的正则纤维怎样退化？\n\n证明对每个满足假设的 $c$ 及 $\\Phi$ 在 $T^*U$ 中的每个临界点 $x_*$，都存在 $\\Phi(x_*)$ 的开邻域 $B$、半径 $\\varepsilon>0$ 和同胚\n$$\n\\beta:B\\longrightarrow D_\\varepsilon,\\qquad\n\\Psi:\\Phi^{-1}(B)\\longrightarrow \\{(u,v)\\in\\mathbb C^2:uv\\in D_\\varepsilon\\},\n\\qquad D_\\varepsilon=\\{t\\in\\mathbb C:|t|<\\varepsilon\\}.\n$$\n要求 $\\beta(\\Phi(x_*))=0$ 且 $\\Psi(x_*)=(0,0)$。若 $x\\in\\Phi^{-1}(B)$ 且 $\\Psi(x)=(u,v)$，则要求 $uv=\\beta(\\Phi(x))$。这里取 $B$ 在 $T^*U$ 中的完整原像，并赋予子空间拓扑。此外，$B$ 中除 $\\Phi(x_*)$ 外的每个值都是 $T^*U$ 上该动量映射的正则值。\n\n该模型描述复特征值区域内的全部邻近纤维。当 $t\\ne0$ 时，纤维 $uv=t$ 是柱面，可用 $u\\in\\mathbb C\\setminus\\{0\\}$ 参数化。圆周 $|u|=|v|=\\sqrt{|t|}$ 收缩到 $t=0$ 的纤维中两个坐标平面的交点。",
+          "title": "有理五次 Benenti 系统中邻近正则纤维的退化",
+          "value": "确定有理五次系统中邻近正则纤维的整体拓扑，并描述纤维上的圆周如何在奇异纤维处收缩。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Four, subsection Three, page thirty-two, Problem Eighteen, second sentence, with the critical points from Problem Seventeen",
+        "path": "README.md",
+        "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question in the cited preprint.",
+        "revision": "d045b53d8283d8e327691d4c94653abad6c246e6",
+        "sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd"
+      },
+      "state": "preparing",
+      "target_digest": "c46a56dc5f0a28d2fc2801f97a5795608b6445a88eecdbbc83669bcd58b3a539"
+    }
+  }
 }
