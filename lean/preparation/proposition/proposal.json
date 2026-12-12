@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the two-degree-of-freedom system of Section Four, subsection Three, with $N=2$, $n=d=1$ and $m(\\lambda)=\\lambda$. Let $c\\in\\mathbb R[\\lambda]$ be monic of degree five, with five distinct real roots and $c(0)>0$. Take the real cotangent phase space $T^*U$ over $U=\\{(w,z)\\in\\mathbb R^2:w^2-4z<0\\}$, with momenta $p_w,p_z$. In this region $z>0$. Define",
+      "id": "quintic-parameters",
+      "lean_fragment": "  ∀ roots : Fin 5 → ℝ,\n    Function.Injective roots →\n    (0 : ℝ) < Finset.prod Finset.univ (fun i : Fin 5 => -(roots i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, use the coordinates $\\lambda=(-w+i\\sqrt{4z-w^2})/2$ and $p=-p_w+\\bar\\lambda p_z$ on $\\mathbb H\\times\\mathbb C$, with $\\mathbb H=\\{\\lambda\\in\\mathbb C:\\operatorname{Im}\\lambda>0\\}$. With $R=p^2/2+c(\\lambda)/\\lambda$, the map is",
+      "id": "complex-chart",
+      "lean_fragment": "    let momentum : ℂ × ℂ → ℝ × ℝ := fun phase =>\n      let eigenvalue := phase.1\n      let numerator : ℂ :=\n        Finset.prod Finset.univ (fun i : Fin 5 => eigenvalue - (roots i : ℂ))\n      let separationValue := phase.2 ^ 2 / 2 + numerator / eigenvalue\n      let h := separationValue.im / eigenvalue.im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad c(M)M^{-1}=g_1M+g_2 I.\n$$\nThe momentum map is $\\Phi=(h,f)=(h_0+g_1,f_0-g_2)$, where\n$$\nh_0=\\frac{2p_w p_z+w p_z^2}{2},\\qquad\nf_0=\\frac{-p_w^2-2w p_w p_z+(z-w^2)p_z^2}{2}.\n$$\nEquivalently, use the coordinates $\\lambda=(-w+i\\sqrt{4z-w^2})/2$ and $p=-p_w+\\bar\\lambda p_z$ on $\\mathbb H\\times\\mathbb C$, with $\\mathbb H=\\{\\lambda\\in\\mathbb C:\\operatorname{Im}\\lambda>0\\}$. With $R=p^2/2+c(\\lambda)/\\lambda$, the map is\n$$\nh=\\frac{\\operatorname{Im}R}{\\operatorname{Im}\\lambda},\\qquad\nf=(\\operatorname{Re}\\lambda)h-\\operatorname{Re}R.\n$$",
+      "id": "momentum-map",
+      "lean_fragment": "    let momentum : ℂ × ℂ → ℝ × ℝ := fun phase =>\n      let eigenvalue := phase.1\n      let numerator : ℂ :=\n        Finset.prod Finset.univ (fun i : Fin 5 => eigenvalue - (roots i : ℂ))\n      let separationValue := phase.2 ^ 2 / 2 + numerator / eigenvalue\n      let h := separationValue.im / eigenvalue.im\n      (h, eigenvalue.re * h - separationValue.re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point is critical when the real differential of $\\Phi$ there has rank less than two.",
+      "id": "critical-point",
+      "lean_fragment": "    ∀ criticalPoint : ℂ × ℂ,\n      ∀ upper : 0 < criticalPoint.1.im,\n      (¬ Function.Surjective (fderiv ℝ momentum criticalPoint)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every admissible $c$ and every critical point $x_*$ of $\\Phi$ in $T^*U$, there are an open neighborhood $B$ of $\\Phi(x_*)$, a radius $\\varepsilon>0$, and homeomorphisms\n$$\n\\beta:B\\longrightarrow D_\\varepsilon,\\qquad\n\\Psi:\\Phi^{-1}(B)\\longrightarrow \\{(u,v)\\in\\mathbb C^2:uv\\in D_\\varepsilon\\},\n\\qquad D_\\varepsilon=\\{t\\in\\mathbb C:|t|<\\varepsilon\\}.\n$$\nThey must satisfy $\\beta(\\Phi(x_*))=0$ and $\\Psi(x_*)=(0,0)$. For every $x\\in\\Phi^{-1}(B)$ with $\\Psi(x)=(u,v)$, require $uv=\\beta(\\Phi(x))$. Use the whole preimage in $T^*U$, with its subspace topology. Every value in $B$ other than $\\Phi(x_*)$ is a regular value of the momentum map on $T^*U$.",
+      "id": "entire-neighborhood",
+      "lean_fragment": "      ∃ (B : Set (ℝ × ℝ)) (radius : ℝ),\n        IsOpen B ∧ 0 < radius ∧\n        ∃ criticalValueMem : momentum criticalPoint ∈ B,\n          let base := {value : ℝ × ℝ // value ∈ B}\n          let disk := {parameter : ℂ // ‖parameter‖ < radius}\n          let phaseOverBase :=\n            {phase : ℂ × ℂ // 0 < phase.1.im ∧ momentum phase ∈ B}\n          let productModel := {point : ℂ × ℂ // ‖point.1 * point.2‖ < radius}\n          ∃ (baseEquiv : Homeomorph base disk)\n            (phaseEquiv : Homeomorph phaseOverBase productModel),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They must satisfy $\\beta(\\Phi(x_*))=0$ and $\\Psi(x_*)=(0,0)$. For every $x\\in\\Phi^{-1}(B)$ with $\\Psi(x)=(u,v)$, require $uv=\\beta(\\Phi(x))$. Use the whole preimage in $T^*U$, with its subspace topology. Every value in $B$ other than $\\Phi(x_*)$ is a regular value of the momentum map on $T^*U$.",
+      "id": "marked-compatible-family",
+      "lean_fragment": "            (baseEquiv ⟨momentum criticalPoint, criticalValueMem⟩).val = 0 ∧\n            (phaseEquiv ⟨criticalPoint, ⟨upper, criticalValueMem⟩⟩).val = (0, 0) ∧\n            ∀ phase : phaseOverBase,\n              (phaseEquiv phase).val.1 * (phaseEquiv phase).val.2 =\n                (baseEquiv ⟨momentum phase.val, phase.property.2⟩).val ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "They must satisfy $\\beta(\\Phi(x_*))=0$ and $\\Psi(x_*)=(0,0)$. For every $x\\in\\Phi^{-1}(B)$ with $\\Psi(x)=(u,v)$, require $uv=\\beta(\\Phi(x))$. Use the whole preimage in $T^*U$, with its subspace topology. Every value in $B$ other than $\\Phi(x_*)$ is a regular value of the momentum map on $T^*U$.",
+      "id": "regular-values",
+      "lean_fragment": "            ∀ phase : phaseOverBase,\n              (phaseEquiv phase).val.1 * (phaseEquiv phase).val.2 =\n                (baseEquiv ⟨momentum phase.val, phase.property.2⟩).val ∧\n              (momentum phase.val ≠ momentum criticalPoint →\n                Function.Surjective (fderiv ℝ momentum phase.val))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This model describes all nearby fibers in the complex-eigenvalue region. For $t\\ne0$, the fiber $uv=t$ is a cylinder parametrized by $u\\in\\mathbb C\\setminus\\{0\\}$. The circle $|u|=|v|=\\sqrt{|t|}$ collapses to the intersection of the two coordinate planes in the fiber at $t=0$.",
+      "id": "cylinder-and-collapse",
+      "lean_fragment": "          let productModel := {point : ℂ × ℂ // ‖point.1 * point.2‖ < radius}\n          ∃ (baseEquiv : Homeomorph base disk)\n            (phaseEquiv : Homeomorph phaseOverBase productModel),\n            (baseEquiv ⟨momentum criticalPoint, criticalValueMem⟩).val = 0 ∧\n            (phaseEquiv ⟨criticalPoint, ⟨upper, criticalValueMem⟩⟩).val = (0, 0) ∧\n            ∀ phase : phaseOverBase,\n              (phaseEquiv phase).val.1 * (phaseEquiv phase).val.2 =\n                (baseEquiv ⟨momentum phase.val, phase.property.2⟩).val ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d045b53d8283d8e327691d4c94653abad6c246e6",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for a homeomorphism of the full family over an open neighborhood of each critical value to the complex multiplication model. It records the center and the marked critical point and requires regularity at every point over the other values. In this model a circle in each cylindrical regular fiber contracts to the node.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the degeneration question in the second sentence of Problem Eighteen on page thirty-two of their preprint. The Lean target expresses that question using a family of pointed fibers under complex multiplication.",
+      "motivation": "The rational quintic Benenti system has a critical momentum level in its complex eigenvalue region for suitable potentials. The question asks how the entire nearby regular fibers fit together as their momentum values approach that level.",
+      "statement": "How do nearby regular fibers of the momentum map degenerate as their values approach the critical value of a point from Problem Seventeen?\n\nShow that for every admissible $c$ and every critical point $x_*$ of $\\Phi$ in $T^*U$, there are an open neighborhood $B$ of $\\Phi(x_*)$, a radius $\\varepsilon>0$, and homeomorphisms\n$$\n\\beta:B\\longrightarrow D_\\varepsilon,\\qquad\n\\Psi:\\Phi^{-1}(B)\\longrightarrow \\{(u,v)\\in\\mathbb C^2:uv\\in D_\\varepsilon\\},\n\\qquad D_\\varepsilon=\\{t\\in\\mathbb C:|t|<\\varepsilon\\}.\n$$\nThey must satisfy $\\beta(\\Phi(x_*))=0$ and $\\Psi(x_*)=(0,0)$. For every $x\\in\\Phi^{-1}(B)$ with $\\Psi(x)=(u,v)$, require $uv=\\beta(\\Phi(x))$. Use the whole preimage in $T^*U$, with its subspace topology. Every value in $B$ other than $\\Phi(x_*)$ is a regular value of the momentum map on $T^*U$.\n\nThis model describes all nearby fibers in the complex-eigenvalue region. For $t\\ne0$, the fiber $uv=t$ is a cylinder parametrized by $u\\in\\mathbb C\\setminus\\{0\\}$. The circle $|u|=|v|=\\sqrt{|t|}$ collapses to the intersection of the two coordinate planes in the fiber at $t=0$.",
+      "title": "Degeneration of nearby regular fibers in the rational quintic Benenti system"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求在每个临界值的开邻域上，把整个纤维族与复数乘法模型建立同胚，同时标记中心和指定临界点，并要求其余值的每个原像点均为正则点。模型中每条柱状正则纤维有一条圆周收缩至节点。",
+      "credit": "阿列克谢·博尔西诺夫、安德烈·科尼亚耶夫和弗拉基米尔·马特维耶夫在预印本第三十二页第十八题第二句提出此问。Lean 目标用复数乘法下的带点纤维族表达这个退化问题。",
+      "motivation": "在适当的势多项式下，有理五次 Benenti 系统的复特征值区域存在临界动量水平。原题追问当动量值趋近该水平时，邻近的完整正则纤维如何接到临界纤维。",
+      "statement": "当动量映射的取值趋近第十七题中某个临界点的临界值时，邻近的正则纤维怎样退化？\n\n证明对每个满足假设的 $c$ 及 $\\Phi$ 在 $T^*U$ 中的每个临界点 $x_*$，都存在 $\\Phi(x_*)$ 的开邻域 $B$、半径 $\\varepsilon>0$ 和同胚\n$$\n\\beta:B\\longrightarrow D_\\varepsilon,\\qquad\n\\Psi:\\Phi^{-1}(B)\\longrightarrow \\{(u,v)\\in\\mathbb C^2:uv\\in D_\\varepsilon\\},\n\\qquad D_\\varepsilon=\\{t\\in\\mathbb C:|t|<\\varepsilon\\}.\n$$\n要求 $\\beta(\\Phi(x_*))=0$ 且 $\\Psi(x_*)=(0,0)$。若 $x\\in\\Phi^{-1}(B)$ 且 $\\Psi(x)=(u,v)$，则要求 $uv=\\beta(\\Phi(x))$。这里取 $B$ 在 $T^*U$ 中的完整原像，并赋予子空间拓扑。此外，$B$ 中除 $\\Phi(x_*)$ 外的每个值都是 $T^*U$ 上该动量映射的正则值。\n\n该模型描述复特征值区域内的全部邻近纤维。当 $t\\ne0$ 时，纤维 $uv=t$ 是柱面，可用 $u\\in\\mathbb C\\setminus\\{0\\}$ 参数化。圆周 $|u|=|v|=\\sqrt{|t|}$ 收缩到 $t=0$ 的纤维中两个坐标平面的交点。",
+      "title": "有理五次 Benenti 系统中邻近正则纤维的退化"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-021855-6A71-RationalQuinticBenentiRegularFiberDegeneration",
+  "review_scope": {
+    "boundary_cases": "The complex chart excludes the discriminant boundary and the pole. The marked value is sent to the disk center, where the model has two complex coordinate axes. Regularity is tested at all points over the other values.",
+    "correspondence": {
+      "conclusion": "There is an open neighborhood of each marked critical value whose complete inverse image is homeomorphic over the base to complex multiplication over a centered disk. The marked phase point maps to the origin and the other base values are regular.",
+      "correspondence": "The two homeomorphisms and the compatibility equation identify every fiber simultaneously. For nonzero parameters the model is a cylinder whose equal-modulus circle shrinks to the node in the zero fiber.",
+      "definitions": "Use the companion matrix and the signed kinetic and potential integrals from pages twenty-seven to thirty-one. The upper separation eigenvalue and its cotangent momentum express the real momentum map by the imaginary and real parts of the separated relation.",
+      "hypotheses": "The system has two degrees of freedom, a linear denominator equal to its argument, and a monic quintic numerator with five distinct real roots and positive value at zero. The marked critical point lies in the strict nonreal region.",
+      "reviewer": "site-review-k5MVaAm8nDVWrDtwvhADOYsTrZ5Gtdh4SKJClAU-l9k",
+      "scope": "The second sentence concerns the nearby family in the complex eigenvalue region of the rational system. The first sentence gives the independently posed topology of one singular fiber, and Problem Seventeen gives the independently posed critical locus and values.",
+      "source_statement": "The second sentence of Problem Eighteen, on page thirty-two of Section Four, subsection Three, asks how nearby regular fibers degenerate as their momentum values tend to the critical value of a point from Problem Seventeen."
+    },
+    "dependencies": "The continuous family uses the companion formulas, the rational potential, the real cotangent separation chart, and the critical point test. Sections Three and Four of the preprint supply these definitions and identify the independently asked questions.",
+    "domains": "The base is the real plane of momentum values. The phase domain is the real cotangent space over the strict nonreal region, smoothly expressed by the upper half plane times the complex plane. All inverse images use the induced topologies.",
+    "nonvacuity": "For the polynomial formed from the square of one plus the variable squared, times the variable plus five, subtract twenty-two times the variable squared and three times the variable. Its five sign changes occur on disjoint intervals and its constant term is five. At the upper eigenvalue equal to the imaginary unit and zero separated momentum, its critical value has first component negative twenty-two and second component three.",
+    "preparer": "site-publication-d045b53d8283d8e327691d4c94653abad6c246e6",
+    "reviewer": "site-review-k5MVaAm8nDVWrDtwvhADOYsTrZ5Gtdh4SKJClAU-l9k",
+    "source_sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd",
+    "target_digest": "c46a56dc5f0a28d2fc2801f97a5795608b6445a88eecdbbc83669bcd58b3a539"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Four, subsection Three, page thirty-two, Problem Eighteen, second sentence, with the critical points from Problem Seventeen",
+    "path": "README.md",
+    "prior_credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev posed the question in the cited preprint.",
+    "revision": "d045b53d8283d8e327691d4c94653abad6c246e6",
+    "sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd"
+  },
+  "source_digest": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd",
+  "sources": {
+    "README.md": {
+      "sha256": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ roots : Fin 5 → ℝ,\n    Function.Injective roots →\n    (0 : ℝ) < Finset.prod Finset.univ (fun i : Fin 5 => -(roots i)) →\n    let momentum : ℂ × ℂ → ℝ × ℝ := fun phase =>\n      let eigenvalue := phase.1\n      let numerator : ℂ :=\n        Finset.prod Finset.univ (fun i : Fin 5 => eigenvalue - (roots i : ℂ))\n      let separationValue := phase.2 ^ 2 / 2 + numerator / eigenvalue\n      let h := separationValue.im / eigenvalue.im\n      (h, eigenvalue.re * h - separationValue.re)\n    ∀ criticalPoint : ℂ × ℂ,\n      ∀ upper : 0 < criticalPoint.1.im,\n      (¬ Function.Surjective (fderiv ℝ momentum criticalPoint)) →\n      ∃ (B : Set (ℝ × ℝ)) (radius : ℝ),\n        IsOpen B ∧ 0 < radius ∧\n        ∃ criticalValueMem : momentum criticalPoint ∈ B,\n          let base := {value : ℝ × ℝ // value ∈ B}\n          let disk := {parameter : ℂ // ‖parameter‖ < radius}\n          let phaseOverBase :=\n            {phase : ℂ × ℂ // 0 < phase.1.im ∧ momentum phase ∈ B}\n          let productModel := {point : ℂ × ℂ // ‖point.1 * point.2‖ < radius}\n          ∃ (baseEquiv : Homeomorph base disk)\n            (phaseEquiv : Homeomorph phaseOverBase productModel),\n            (baseEquiv ⟨momentum criticalPoint, criticalValueMem⟩).val = 0 ∧\n            (phaseEquiv ⟨criticalPoint, ⟨upper, criticalValueMem⟩⟩).val = (0, 0) ∧\n            ∀ phase : phaseOverBase,\n              (phaseEquiv phase).val.1 * (phaseEquiv phase).val.2 =\n                (baseEquiv ⟨momentum phase.val, phase.property.2⟩).val ∧\n              (momentum phase.val ≠ momentum criticalPoint →\n                Function.Surjective (fderiv ℝ momentum phase.val))\n",
+    "state": "preparing",
+    "target_digest": "c46a56dc5f0a28d2fc2801f97a5795608b6445a88eecdbbc83669bcd58b3a539"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant term condition excludes a root at zero and the root enumeration excludes any repetition.",
+      "clause": "quintic-parameters",
+      "conclusion": "The entire degeneration claim must hold for each admissible potential in the two degree of freedom rational system.",
+      "definitions": "Multiplying five monic linear factors gives a monic quintic and evaluating them at zero multiplies the negatives of the roots.",
+      "dependencies": "Section Four, subsection Three fixes the linear denominator and the quintic hypotheses, while Lean uses a finite product.",
+      "hypotheses": "The injectivity and strict positivity premises encode five distinct real roots and a strictly positive constant term.",
+      "nonvacuity": "Five distinct negative real roots already give an admissible monic quintic with positive constant term.",
+      "quantifiers": "Every injective enumeration of five real roots is quantified before any phase point, covering every polynomial of the specified type.",
+      "scope_and_credit": "The case is the one specified by Bolsinov, Konyaev, and Matveev on page thirty-one of their preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real axis and the zero eigenvalue lie outside the chart, so both the half-plane condition and the division are well defined there.",
+      "clause": "complex-chart",
+      "conclusion": "The physical real cotangent domain and the upper half plane times the complex momentum plane are smoothly equivalent.",
+      "definitions": "The inverse chart recovers the first configuration coordinate from minus twice the real part and the second from the squared modulus. The imaginary part of the momentum determines the second real momentum and its real part then determines the first.",
+      "dependencies": "Equation Twenty-Eight gives the companion roots and the cotangent change of variables follows by equating the coefficients of the canonical one-form.",
+      "hypotheses": "The strict negative discriminant gives a strictly positive upper eigenvalue imaginary part and a strictly positive second configuration coordinate.",
+      "nonvacuity": "The eigenvalue equal to the imaginary unit with zero momentum corresponds to configuration coordinates zero and one with both real momenta zero.",
+      "quantifiers": "Each physical phase point in the open nonreal region has a unique upper eigenvalue and a unique complex momentum.",
+      "scope_and_credit": "This chart implements the original authors’ restriction to the complex eigenvalue region in Problems Seventeen and Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The real and imaginary part formulas use nonzero denominators throughout the domain, including at zero separated momentum.",
+      "clause": "momentum-map",
+      "conclusion": "Taking the imaginary part of the separation relation gives the Hamiltonian, and subtracting its real part gives the first integral with the source sign.",
+      "definitions": "Evaluating the matrix potential at the upper eigenvalue gives the first potential coefficient times that eigenvalue plus the second coefficient. The same combination of the two signed kinetic integrals gives one half of the square of the separated momentum.",
+      "dependencies": "Pages twenty-seven and twenty-eight fix the signs and Equation Twenty-Three gives the separated relation used by the target.",
+      "hypotheses": "The companion matrix is invertible in the open region and the eigenvalue has positive imaginary part, so all denominator checks hold.",
+      "nonvacuity": "The witness with upper eigenvalue equal to the imaginary unit and zero momentum yields the finite real level with components negative twenty-two and three.",
+      "quantifiers": "For each admissible potential the local definition of momentum is applied to every phase point in the domain.",
+      "scope_and_credit": "The explicit real momentum components are the original authors’ Hamiltonian and signed integral, expressed through the upper separation coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A regular point has full real rank, and the discriminant boundary is outside the phase chart in which this test applies.",
+      "clause": "critical-point",
+      "conclusion": "The antecedent selects exactly the critical points of the momentum map from Problem Seventeen for the degeneration question.",
+      "definitions": "For the two-dimensional real codomain, failure of the real derivative to be onto is equivalent to rank strictly less than two.",
+      "dependencies": "Problem Seventeen supplies the critical-point context and the smooth coordinate transformation preserves the real differential rank.",
+      "hypotheses": "The upper eigenvalue condition puts the point in a smooth open chart where the formula for the differential agrees with the restriction.",
+      "nonvacuity": "The exhibited admissible polynomial has vanishing real differential at the upper eigenvalue equal to the imaginary unit and zero momentum.",
+      "quantifiers": "Every upper half-plane phase point is eligible as the marked point once its real differential fails to be surjective.",
+      "scope_and_credit": "This clause uses Problem Seventeen to select points for Problem Eighteen while keeping the latter focused on the nearby family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The phase space includes all upper eigenvalues at those momentum levels, including points arbitrarily far from the marked critical point.",
+      "clause": "entire-neighborhood",
+      "conclusion": "The target requires homeomorphisms from the base to the disk and from the entire inverse image to the part of the product plane with products in the disk.",
+      "definitions": "The base and the disk carry subtype topologies. The source of the phase homeomorphism comprises every phase in the upper chart whose momentum lies in the base.",
+      "dependencies": "The chart and momentum definition identify the whole preimage in the frozen manuscript with the subtype used by Lean.",
+      "hypotheses": "The center belongs to the available open base and the disk uses a strict norm inequality with a positive real radius.",
+      "nonvacuity": "The disk contains zero and nonzero parameters. For every parameter in it there is a model point with first coordinate one and second coordinate that parameter.",
+      "quantifiers": "Each admissible potential and each marked critical point must have an open neighborhood of its momentum value and a positive disk radius.",
+      "scope_and_credit": "The full neighborhood encodes the second sentence on degeneration in all nearby fibers in the region specified by the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The marked point maps to the intersection of the axes in the zero fiber, and the same compatibility equation applies on the punctured disk.",
+      "clause": "marked-compatible-family",
+      "conclusion": "The homeomorphism of total spaces intertwines momentum with complex multiplication through the base homeomorphism.",
+      "definitions": "The first center condition is on the momentum base and the second marks the critical phase point at the origin of the product plane.",
+      "dependencies": "This clause uses the open base and the two homeomorphisms from the preceding obligation together with multiplication of complex coordinates.",
+      "hypotheses": "The center membership and the positive upper eigenvalue place the marked point in both subtypes required to state the equations.",
+      "nonvacuity": "Each nonzero parameter has a nonempty cylindrical product level and zero has both coordinate axes in its level.",
+      "quantifiers": "The two centers are fixed by their equations and the product compatibility then holds for every phase point in the full preimage.",
+      "scope_and_credit": "The manuscript adds a precise topological description of approach to the critical value in the original authors’ second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the center the original marked point remains critical, and the derivative requirement is imposed everywhere over all other base values.",
+      "clause": "regular-values",
+      "conclusion": "All levels of the momentum map over the punctured base are regular in the full phase domain under consideration.",
+      "definitions": "A regular value means the real differential is surjective at each point in its fiber on the open complex eigenvalue region.",
+      "dependencies": "The same real derivative and upper chart from the critical point clause define the regularity test throughout the preimage.",
+      "hypotheses": "The unequal-value antecedent restricts the derivative requirement to the punctured base neighborhood.",
+      "nonvacuity": "Positive radius makes the punctured disk nonempty, and the fiber preserving homeomorphisms make every such level nonempty.",
+      "quantifiers": "For every phase point in the full preimage with momentum different from the marked critical value, the derivative is required to be onto.",
+      "scope_and_credit": "The authors ask about nearby regular fibers and the frozen model specifies a whole neighborhood whose other levels are regular.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the product vanishes exactly on the two coordinate axes, with their intersection at the marked origin.",
+      "clause": "cylinder-and-collapse",
+      "conclusion": "Each nonzero level is a cylinder and the equal-modulus circles tend to the common point of the two coordinate planes of the zero level.",
+      "definitions": "In the model a nonzero first coordinate determines the second by division of the parameter by the first coordinate.",
+      "dependencies": "These fiber descriptions follow from the frozen model and its homeomorphism over the base, including convergence in the full space.",
+      "hypotheses": "The two model coordinates are both nonzero on a nonzero level, so the equal-modulus locus has radius given by the square root of the parameter modulus.",
+      "nonvacuity": "Each circle has one point for each angular direction of the first coordinate, and both coordinate norms tend to zero uniformly on the circle.",
+      "quantifiers": "The fiber description applies to every nonzero parameter in the disk and the circle contracts as the parameter approaches zero in any direction.",
+      "scope_and_credit": "The text spells out the topological degeneration requested in the second sentence. Lean captures it by specifying the entire product family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88d861deece28f143a6945cf41bb1e0fd2953a396bd7be01baba570e262d5621",
+  "repository": "lean4human/L4H-20261212-021855-6A71-RationalQuinticBenentiRegularFiberDegeneration",
+  "reviewer_operation": "site-review-k5MVaAm8nDVWrDtwvhADOYsTrZ5Gtdh4SKJClAU-l9k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the two sentences of Problem Eighteen and the preceding definition of the complex region against the complete frozen statement. The source fixes the admissible rational quintics and the critical points. The target quantifies over both, specifies the whole family and its marked critical fiber, and checks all other values in the open neighborhood. The cylinder and the shrinking circle are consequences of the product model. The audit anchors cover the polynomial hypotheses, the chart, the signed momentum components, the real rank test, the complete inverse image, its two marked centers, the compatibility equation, and regularity.",
+  "source_digest": "3a5cdae30d8ae5b99683155dbc9341dc9843f038c671d62ce13fcd4de9b50ddd",
+  "target_id": "proposition"
+}
